@@ -1,23 +1,33 @@
-if true then return end
+local ts_ok, ts_or_err = pcall(require, 'nvim-treesitter')
+if not ts_ok then return print(ts_or_err .. '\n\n' .. debug.traceback()) end
+local ts = ts_or_err
 
-require'nvim-treesitter.configs'.setup {
-  -- A list of parser names, or "all" (the five listed parsers should always be installed)
-  ensure_installed = { "javascript", "typescript", "c", "lua", "vim", "vimdoc", "query" },
+-- Parsers we always want available.
+local ensure = { 'c', 'lua', 'vim', 'vimdoc', 'query', 'javascript', 'typescript' }
 
-  -- Install parsers synchronously (only applied to `ensure_installed`)
-  sync_install = false,
+-- On the `main` branch there is no `ensure_installed`/`auto_install`; we install
+-- only the missing parsers ourselves. `install()` is async (no `:wait`), so this
+-- never blocks startup - parsers land in the background on first run.
+-- The `main` branch compiles parsers via the `tree-sitter` CLI, so skip (and warn
+-- once) when it is missing rather than spamming compile errors every startup.
+if vim.fn.executable('tree-sitter') == 1 then
+  local installed = {}
+  for _, lang in ipairs(ts.get_installed('parsers')) do installed[lang] = true end
+  local missing = vim.tbl_filter(function(lang) return not installed[lang] end, ensure)
+  if #missing > 0 then ts.install(missing) end
+else
+  vim.schedule(function()
+    vim.notify(
+      'treesitter: `tree-sitter` CLI not found; parser install skipped. '
+        .. 'Bundled parsers (lua, c, vim, vimdoc, query, markdown) still highlight.',
+      vim.log.levels.WARN
+    )
+  end)
+end
 
-  -- Automatically install missing parsers when entering buffer
-  -- Recommendation: set to false if you don't have `tree-sitter` CLI installed locally
-  auto_install = true,
-
-  highlight = {
-    enable = true,
-
-    -- Setting this to true will run `:h syntax` and tree-sitter at the same time.
-    -- Set this to `true` if you depend on 'syntax' being enabled (like for indentation).
-    -- Using this option may slow down your editor, and you may see some duplicate highlights.
-    -- Instead of true it can also be a list of languages
-    additional_vim_regex_highlighting = false,
-  },
-}
+-- Highlighting is provided by Neovim core on the `main` branch; opt in per buffer.
+-- `pcall` keeps filetypes without an installed parser from erroring.
+vim.api.nvim_create_autocmd('FileType', {
+  group = vim.api.nvim_create_augroup('treesitter_highlight', { clear = true }),
+  callback = function() pcall(vim.treesitter.start) end,
+})

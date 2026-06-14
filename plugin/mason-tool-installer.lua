@@ -17,6 +17,7 @@ mason_tool_installer.setup({
     'flake8',
     'shellcheck',
     'yamllint',
+    'tree-sitter-cli', -- required by nvim-treesitter (main) to compile parsers
     -- 'csharpier',
   },
 })
