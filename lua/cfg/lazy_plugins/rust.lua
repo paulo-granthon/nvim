@@ -1,6 +1,11 @@
 return {
-  -- Rust utilities
-  'simrat39/rust-tools.nvim',
+  -- Rust utilities (rustaceanvim self-defers via its own ftplugin/rust; it wires
+  -- rust-analyzer + DAP and must NOT be configured with require('setup')).
+  {
+    'mrcjkb/rustaceanvim',
+    version = '^9',
+    lazy = false,
+  },
   {
     'saecki/crates.nvim',
     tag = 'v0.3.0',

@@ -18,6 +18,11 @@ mason_tool_installer.setup({
     'shellcheck',
     'yamllint',
     'tree-sitter-cli', -- required by nvim-treesitter (main) to compile parsers
+    -- language servers
+    'gopls',
+    'bash-language-server',
+    'jdtls',
+    'rust-analyzer',
     -- 'csharpier',
   },
 })
