@@ -1,3 +1,4 @@
 *
 !.gitignore
 !example.lua
+!plugin_paths.example.lua

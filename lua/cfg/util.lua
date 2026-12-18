@@ -16,4 +16,16 @@ function M.get_selected_text()
   return table.concat(selected_text_table, '\n')
 end
 
+--- Spec for a plugin that is developed locally on some machines.
+--- Resolves to the path in `env.plugin_paths` when it exists on disk, so local
+--- edits are picked up, and to the upstream repo otherwise.
+---@param repo string `owner/name` of the upstream repository
+---@return table lazy.nvim plugin spec
+function M.local_plugin(repo)
+  local name = repo:match('[^/]+$')
+  local env_ok, env = pcall(require, 'env.plugin_paths')
+  local dir = env_ok and env[name]
+  return (dir and vim.uv.fs_stat(dir)) and { dir = dir, name = name } or { repo }
+end
+
 return M
