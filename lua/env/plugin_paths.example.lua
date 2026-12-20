@@ -7,5 +7,5 @@ return {
   ['fog-of-war.nvim'] = '/usr/dev/fog-of-war.nvim',
   ['hyper.nvim'] = '/usr/dev/hyper.nvim',
   ['iris.nvim'] = '/usr/dev/iris.nvim',
-  ['neo-claude'] = '/usr/dev/neo-claude',
+  ['bureauless.nvim'] = '/usr/dev/neo-claude',
 }
