@@ -1,4 +1,4 @@
 return {
-  -- 'paulo-granthon/hyper.nvim',
+  -- 'c0dorna/hyper.nvim',
   { dir = '/usr/dev/hyper.nvim' },
 }

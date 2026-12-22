@@ -1,4 +1,4 @@
 return {
-  -- 'paulo-granthon/agitate.nvim',
+  -- 'c0dorna/agitate.nvim',
   { dir = '/usr/dev/agitate.nvim' },
 }
