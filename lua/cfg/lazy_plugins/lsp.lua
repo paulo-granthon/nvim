@@ -6,13 +6,11 @@ return {
   {
     'neovim/nvim-lspconfig',
     dependencies = {
-      { 'williamboman/mason.nvim', opts = {} },
-
       -- LSP Support
       { 'neovim/nvim-lspconfig' }, -- Required
-      { 'williamboman/mason.nvim', build = ':MasonUpdate' }, -- Optional
+      { 'mason-org/mason.nvim' }, -- Optional, setup lives in `plugin/mason.lua`
       { 'WhoIsSethDaniel/mason-tool-installer.nvim' },
-      { 'williamboman/mason-lspconfig.nvim' }, -- Optional
+      { 'mason-org/mason-lspconfig.nvim' }, -- Optional
 
       -- Autocompletion
       { 'hrsh7th/nvim-cmp' }, -- Required
