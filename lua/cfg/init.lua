@@ -31,3 +31,8 @@ if not yank_ok then return print(yank_or_err .. '\n\n' .. debug.traceback()) end
 
 local panel_stack_ok, panel_stack_or_err = pcall(require, 'cfg.panel_stack')
 if not panel_stack_ok then return print(panel_stack_or_err .. '\n\n' .. debug.traceback()) end
+
+-- Throwaway iris.nvim playground. Safe to delete along with `cfg/iris_lab.lua`.
+-- A failure here only prints: a playground must not stop the rest of the config.
+local iris_lab_ok, iris_lab_or_err = pcall(require, 'cfg.iris_lab')
+if not iris_lab_ok then print(iris_lab_or_err .. '\n\n' .. debug.traceback()) end
