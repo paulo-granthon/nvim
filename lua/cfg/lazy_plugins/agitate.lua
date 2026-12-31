@@ -1,4 +1,3 @@
 return {
-  -- 'c0dorna/agitate.nvim',
-  { dir = '/usr/dev/agitate.nvim' },
+  require('cfg.util').local_plugin('c0dorna/agitate.nvim'),
 }
